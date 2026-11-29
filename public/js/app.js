@@ -647,9 +647,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function scrollToBottom(smooth = true) {
     requestAnimationFrame(() => {
+      // Use smooth scroll only if requested and not on fast-updating mobile
+      const isMobile = window.innerWidth <= 576;
       chatMessages.scrollTo({
         top: chatMessages.scrollHeight,
-        behavior: smooth ? 'smooth' : 'auto'
+        behavior: (smooth && !isMobile) ? 'smooth' : 'auto'
       });
     });
   }
