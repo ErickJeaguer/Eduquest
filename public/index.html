@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Eduquest | Tutor Educativo Inteligente</title>
+  <title>Eduquest | Plataforma Educativa Inteligente</title>
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,32 +36,124 @@
   <div class="bg-shape bg-shape-1" aria-hidden="true"></div>
   <div class="bg-shape bg-shape-2" aria-hidden="true"></div>
 
-  <!-- Main Application Wrapper -->
-  <div class="app-container d-flex flex-column">
+  <!-- Offcanvas Sidebar Menu (3 Rayitas) -->
+  <div class="offcanvas offcanvas-start custom-offcanvas" tabindex="-1" id="agentMenuOffcanvas" aria-labelledby="agentMenuLabel">
+    <div class="offcanvas-header border-bottom border-secondary-subtle px-4 py-3">
+      <div class="d-flex align-items-center gap-2">
+        <div class="brand-avatar-mini d-flex align-items-center justify-content-center">
+          <i class="bi bi-robot"></i>
+        </div>
+        <h5 class="offcanvas-title text-light fw-bold" id="agentMenuLabel">Agentes Eduquest</h5>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body p-4 d-flex flex-column justify-content-between">
+      <div>
+        <p class="text-muted small mb-3 text-uppercase fw-semibold letter-spacing-1">Selecciona el rol de IA</p>
+        
+        <div class="agent-selector-list d-flex flex-column gap-3">
+          <!-- Agente Tutor Card -->
+          <div class="agent-card active" id="cardAgentTutor" data-agent="tutor">
+            <div class="d-flex align-items-start gap-3">
+              <div class="agent-icon-badge tutor-badge">
+                <i class="bi bi-mortarboard-fill"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <h6 class="mb-0 fw-bold text-light">Agente Tutor</h6>
+                  <span class="badge agent-status-pill tutor-pill">Activo</span>
+                </div>
+                <p class="agent-card-desc mb-2">Mentor socrático para guiarte en cualquier lenguaje de programación e informática.</p>
+                <div class="agent-tags d-flex flex-wrap gap-1">
+                  <span class="agent-tag">Programación & Lógica</span>
+                  <span class="agent-tag">Andamiaje socrático</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agente Evaluador Card -->
+          <div class="agent-card" id="cardAgentEvaluator" data-agent="evaluator">
+            <div class="d-flex align-items-start gap-3">
+              <div class="agent-icon-badge evaluator-badge">
+                <i class="bi bi-clipboard2-check-fill"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <h6 class="mb-0 fw-bold text-light">Agente Evaluador</h6>
+                  <span class="badge agent-status-pill evaluator-pill d-none">Activo</span>
+                </div>
+                <p class="agent-card-desc mb-2">Evaluación formativa de código y mini-tests dinámicos en cualquier área de informática.</p>
+                <div class="agent-tags d-flex flex-wrap gap-1">
+                  <span class="agent-tag">Mini-Tests Dinámicos</span>
+                  <span class="agent-tag">Rúbrica analítica</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="agent-notice-box mt-4 p-3 rounded">
+          <div class="d-flex align-items-center gap-2 mb-1 text-info small fw-bold">
+            <i class="bi bi-info-circle-fill"></i>
+            <span>Plataforma de Informática Eduquest</span>
+          </div>
+          <p class="mb-0 text-muted" style="font-size: 0.8rem; line-height: 1.4;">
+            Abierto a todos los lenguajes, algoritmos, bases de datos y ciencias computacionales.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-3 border-top border-secondary-subtle">
+        <button id="btnSidebarNewChat" class="btn btn-outline-custom w-100 d-flex align-items-center justify-content-center gap-2">
+          <i class="bi bi-trash3"></i>
+          <span>Limpiar conversación</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application Wrapper (Full Width) -->
+  <div class="app-container d-flex flex-column w-100">
 
     <!-- Top Navigation / Application Header -->
-    <header class="app-header py-3 px-4 border-bottom">
-      <div class="container-fluid d-flex justify-content-between align-items-center">
+    <header class="app-header py-2 px-3 px-md-4 border-bottom">
+      <div class="container-fluid d-flex justify-content-between align-items-center px-0">
         
-        <!-- Logo & Tutor Identity -->
-        <div class="d-flex align-items-center gap-3">
+        <!-- Left: Menu Trigger (3 rayitas) & Logo / Identity -->
+        <div class="d-flex align-items-center gap-2 gap-md-3">
+          <!-- Botón de 3 Rayitas para Menú de Agentes -->
+          <button class="btn btn-menu-toggle d-flex align-items-center justify-content-center" data-bs-toggle="offcanvas" data-bs-target="#agentMenuOffcanvas" aria-controls="agentMenuOffcanvas" title="Abrir menú de agentes">
+            <i class="bi bi-list"></i>
+          </button>
+
           <div class="brand-avatar-wrapper position-relative">
-            <div class="brand-avatar d-flex align-items-center justify-content-center">
-              <i class="bi bi-mortarboard-fill"></i>
+            <div id="headerBrandAvatar" class="brand-avatar d-flex align-items-center justify-content-center">
+              <i id="headerBrandIcon" class="bi bi-mortarboard-fill"></i>
             </div>
             <span class="status-indicator-dot position-absolute" title="En línea"></span>
           </div>
           <div>
             <div class="d-flex align-items-center gap-2">
               <h1 class="brand-title mb-0">Eduquest</h1>
-              <span class="badge badge-ai-version">AI Tutor</span>
+              <span id="headerAgentBadge" class="badge badge-ai-version">Agente Tutor</span>
             </div>
-            <p class="brand-subtitle mb-0">Tu tutor pedagógico impulsado por Gemini</p>
+            <p id="headerAgentSubtitle" class="brand-subtitle mb-0">Mentor socrático en Programación Web Básica</p>
           </div>
         </div>
 
         <!-- Header Actions -->
         <div class="d-flex align-items-center gap-2">
+          <!-- Quick Agent Switcher Pills in Header -->
+          <div class="btn-group p-1 bg-surface-elevated rounded-3 border border-secondary-subtle d-none d-sm-flex" role="group">
+            <button type="button" class="btn btn-sm btn-agent-tab active" id="btnTabTutor" data-agent="tutor">
+              <i class="bi bi-mortarboard-fill me-1"></i>Tutor
+            </button>
+            <button type="button" class="btn btn-sm btn-agent-tab" id="btnTabEvaluator" data-agent="evaluator">
+              <i class="bi bi-clipboard2-check-fill me-1"></i>Evaluador
+            </button>
+          </div>
+
           <!-- Clear Chat Button -->
           <button id="btnClearChat" class="btn btn-outline-custom btn-sm d-flex align-items-center gap-2" title="Limpiar conversación">
             <i class="bi bi-trash3"></i>
@@ -84,32 +176,28 @@
       <div id="chatMessages" class="chat-messages-container flex-grow-1 p-3 p-md-4 overflow-y-auto">
         
         <!-- Welcome Hero Banner (Displayed when history is empty) -->
-        <div id="welcomeBanner" class="welcome-banner text-center mx-auto my-auto p-4 p-md-5">
-          <div class="welcome-icon-box mx-auto mb-3">
-            <i class="bi bi-stars"></i>
+        <div id="welcomeBanner" class="welcome-banner text-center mx-auto my-auto p-3 p-md-4">
+          <div id="welcomeIconBox" class="welcome-icon-box mx-auto mb-3">
+            <i id="welcomeIcon" class="bi bi-mortarboard-fill"></i>
           </div>
-          <h2 class="welcome-title mb-2">¡Hola! Soy Eduquest</h2>
-          <p class="welcome-text mx-auto mb-4">
-            Estoy aquí para ayudarte a comprender conceptos, resolver ejercicios paso a paso y explorar cualquier área del conocimiento. ¿Qué te gustaría aprender hoy?
+          <h2 id="welcomeTitle" class="welcome-title mb-2">¡Hola! Soy tu Agente Tutor</h2>
+          <p id="welcomeText" class="welcome-text mx-auto mb-3">
+            Estoy aquí para guiarte en Programación Web Básica (HTML5, CSS3 y JS inicial). Pregúntame sobre tus dudas de código y razonemos juntos paso a paso.
           </p>
 
           <!-- Quick Starter Prompts -->
-          <div class="suggestion-chips-grid">
-            <button class="suggestion-chip" data-prompt="¿Me explicas el Teorema de Pitágoras con un ejemplo de la vida real?">
-              <span class="chip-icon"><i class="bi bi-calculator"></i></span>
-              <span class="chip-text">Teorema de Pitágoras paso a paso</span>
+          <div id="starterChipsGrid" class="suggestion-chips-grid">
+            <button class="suggestion-chip" data-prompt="¿Cómo uso etiquetas semánticas como &lt;header&gt;, &lt;main&gt; y &lt;footer&gt; en vez de solo usar div?">
+              <span class="chip-icon"><i class="bi bi-code-square"></i></span>
+              <span class="chip-text">Estructura semántica HTML5</span>
             </button>
-            <button class="suggestion-chip" data-prompt="¿Cómo funciona la fotosíntesis en las plantas y por qué es vital para la Tierra?">
-              <span class="chip-icon"><i class="bi bi-tree"></i></span>
-              <span class="chip-text">¿Cómo funciona la fotosíntesis?</span>
+            <button class="suggestion-chip" data-prompt="¿Cómo centro una tarjeta usando CSS Flexbox sin complicarme?">
+              <span class="chip-icon"><i class="bi bi-palette"></i></span>
+              <span class="chip-text">Centrar elementos con Flexbox</span>
             </button>
-            <button class="suggestion-chip" data-prompt="¿Cuáles fueron las causas principales de la Revolución Francesa resumidas con claridad?">
-              <span class="chip-icon"><i class="bi bi-hourglass-split"></i></span>
-              <span class="chip-text">Causas de la Revolución Francesa</span>
-            </button>
-            <button class="suggestion-chip" data-prompt="Explícame qué es una función recursiva en programación usando una analogía sencilla.">
-              <span class="chip-icon"><i class="bi bi-code-slash"></i></span>
-              <span class="chip-text">Funciones recursivas en código</span>
+            <button class="suggestion-chip" data-prompt="Mi evento click con addEventListener no responde al pulsar el botón, ¿qué puedo revisar?">
+              <span class="chip-icon"><i class="bi bi-lightning-charge"></i></span>
+              <span class="chip-text">Depurar eventos JS en un botón</span>
             </button>
           </div>
         </div>
@@ -119,17 +207,17 @@
         <!-- Typing Indicator (Hidden by default) -->
         <div id="typingIndicator" class="typing-indicator-wrapper d-none">
           <div class="message-row assistant-row d-flex align-items-start gap-2 gap-md-3">
-            <div class="message-avatar assistant-avatar flex-shrink-0">
-              <i class="bi bi-mortarboard-fill"></i>
+            <div id="typingAvatar" class="message-avatar assistant-avatar flex-shrink-0">
+              <i id="typingAvatarIcon" class="bi bi-mortarboard-fill"></i>
             </div>
-            <div class="typing-bubble p-3">
+            <div class="typing-bubble p-2 px-3">
               <div class="d-flex align-items-center gap-2">
                 <div class="typing-dots d-flex gap-1">
                   <span class="dot"></span>
                   <span class="dot"></span>
                   <span class="dot"></span>
                 </div>
-                <span class="typing-label">Eduquest está formulando una explicación...</span>
+                <span id="typingLabel" class="typing-label">Eduquest está formulando una respuesta...</span>
               </div>
             </div>
           </div>
@@ -137,35 +225,16 @@
 
       </div>
 
-      <!-- Quick Topics Bar (Above Input) -->
-      <div class="quick-topics-bar px-3 px-md-4 py-2 border-top bg-surface-subtle d-flex align-items-center gap-2 overflow-x-auto">
-        <span class="quick-topics-label text-muted d-none d-sm-inline-flex align-items-center gap-1 flex-shrink-0">
-          <i class="bi bi-lightbulb"></i> Sugerencias:
-        </span>
-        <button class="btn btn-quick-pill" data-prompt="Guíame para resolver un problema de álgebra paso a paso">
-          Álgebra
-        </button>
-        <button class="btn btn-quick-pill" data-prompt="Explícame las leyes del movimiento de Newton">
-          Física Newtoniana
-        </button>
-        <button class="btn btn-quick-pill" data-prompt="Consejos de técnicas de estudio activas y pomodoro">
-          Métodos de estudio
-        </button>
-        <button class="btn btn-quick-pill" data-prompt="¿Cuál es la diferencia entre mitosis y meiosis?">
-          Biología celular
-        </button>
-      </div>
-
-      <!-- Chat Composer (Input Area) -->
-      <div class="chat-composer-area p-3 p-md-4 border-top">
+      <!-- Compact Chat Composer (Input Area) -->
+      <div class="chat-composer-area p-2 p-md-3 border-top">
         <form id="chatForm" class="composer-form position-relative">
-          <div class="composer-container d-flex align-items-end gap-2">
+          <div class="composer-container d-flex align-items-center gap-2">
             
             <div class="textarea-wrapper flex-grow-1 position-relative">
               <textarea 
                 id="messageInput" 
                 class="form-control message-textarea" 
-                placeholder="Escribe tu pregunta aquí..." 
+                placeholder="Escribe tu consulta de programación web..." 
                 rows="1"
                 maxlength="2000"
                 required
@@ -175,18 +244,12 @@
               </div>
             </div>
 
-            <!-- Submit Button -->
+            <!-- Submit Button (Compact) -->
             <button id="btnSend" type="submit" class="btn btn-send-action" title="Enviar mensaje">
               <i class="bi bi-send-fill btn-icon-normal"></i>
               <span class="spinner-border spinner-border-sm btn-icon-loading d-none" role="status" aria-hidden="true"></span>
             </button>
 
-          </div>
-
-          <div class="composer-footer mt-2 d-flex justify-content-between align-items-center px-1">
-            <span class="disclaimer-text text-muted">
-              <i class="bi bi-shield-check text-success me-1"></i>Eduquest está diseñado exclusivamente para el aprendizaje y la educación.
-            </span>
           </div>
         </form>
       </div>
@@ -202,40 +265,56 @@
         <div class="modal-header border-0 pb-0">
           <h5 class="modal-title d-flex align-items-center gap-2" id="infoModalLabel">
             <span class="modal-icon-badge"><i class="bi bi-mortarboard-fill"></i></span>
-            Acerca de Eduquest
+            Acerca de Eduquest 4D
           </h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-toggle="modal" data-bs-target="#infoModal" aria-label="Cerrar"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
         <div class="modal-body py-4">
-          <p class="modal-description">
-            <strong>Eduquest</strong> es un chatbot educativo inteligente con arquitectura cliente-servidor construida con Node.js, Express y la API oficial de Google Gemini (<code>@google/genai</code>).
+          <p class="modal-description mb-4">
+            <strong>Eduquest</strong> incorpora una arquitectura pedagógica de dos agentes inteligentes independientes con Master Prompts especializados para Bachillerato en <strong>Programación Web Básica</strong>.
           </p>
-          <div class="modal-feature-list">
-            <div class="feature-item d-flex gap-3 mb-3">
-              <i class="bi bi-check-circle-fill text-primary mt-1"></i>
-              <div>
-                <strong>Tutoría Socrática</strong>
-                <p class="mb-0 text-muted small">Te guia paso a paso para que comprendas la raíz de los problemas.</p>
+
+          <p class="text-uppercase fw-bold text-info small mb-3 letter-spacing-1">Seleccionar Agente Activo:</p>
+          <div class="d-flex flex-column gap-2 mb-4">
+            <button type="button" class="btn btn-agent-modal-select p-3 text-start d-flex align-items-center justify-content-between" id="btnModalSelectTutor" data-agent="tutor">
+              <div class="d-flex align-items-center gap-3">
+                <div class="agent-icon-badge tutor-badge">
+                  <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <div>
+                  <h6 class="mb-0 fw-bold text-white">Agente Tutor Adaptativo</h6>
+                  <small class="text-secondary">Mentor socrático con preguntas guía y analogías</small>
+                </div>
               </div>
-            </div>
-            <div class="feature-item d-flex gap-3 mb-3">
-              <i class="bi bi-check-circle-fill text-primary mt-1"></i>
-              <div>
-                <strong>Enfoque Estrictamente Educativo</strong>
-                <p class="mb-0 text-muted small">Protegido por directivas del sistema en el backend para mantener el rigor pedagógico.</p>
+              <i class="bi bi-check-circle-fill text-primary fs-5" id="checkModalTutor"></i>
+            </button>
+
+            <button type="button" class="btn btn-agent-modal-select p-3 text-start d-flex align-items-center justify-content-between" id="btnModalSelectEvaluator" data-agent="evaluator">
+              <div class="d-flex align-items-center gap-3">
+                <div class="agent-icon-badge evaluator-badge">
+                  <i class="bi bi-clipboard2-check-fill"></i>
+                </div>
+                <div>
+                  <h6 class="mb-0 fw-bold text-white">Agente Evaluador Adaptativo</h6>
+                  <small class="text-secondary">Evaluación formativa por rúbrica cualitativa</small>
+                </div>
               </div>
-            </div>
-            <div class="feature-item d-flex gap-3">
-              <i class="bi bi-check-circle-fill text-primary mt-1"></i>
+              <i class="bi bi-check-circle-fill text-success fs-5 d-none" id="checkModalEvaluator"></i>
+            </button>
+          </div>
+
+          <div class="modal-feature-list border-top border-secondary-subtle pt-3">
+            <div class="feature-item d-flex gap-3 mb-2">
+              <i class="bi bi-shield-lock-fill text-info mt-1"></i>
               <div>
-                <strong>Seguridad y Privacidad</strong>
-                <p class="mb-0 text-muted small">Tus claves de API residen de forma segura en el servidor y nunca se exponen al navegador.</p>
+                <strong class="text-white">Controles de Discernimiento y Privacidad</strong>
+                <p class="mb-0 text-secondary small">Cero alucinaciones sin código, anonimización de datos reales y escalada al docente.</p>
               </div>
             </div>
           </div>
         </div>
         <div class="modal-footer border-0 pt-0">
-          <button type="button" class="btn btn-primary-custom w-100" data-bs-dismiss="modal">¡Entendido!</button>
+          <button type="button" class="btn btn-primary-custom w-100" data-bs-dismiss="modal">Listo</button>
         </div>
       </div>
     </div>

@@ -54,7 +54,7 @@ function validateHistory(history) {
  */
 router.post('/chat', async (req, res) => {
   try {
-    const { message, history } = req.body || {};
+    const { message, history, agent } = req.body || {};
 
     // 1. Validate 'message' presence & type
     if (!message || typeof message !== 'string') {
@@ -88,25 +88,29 @@ router.post('/chat', async (req, res) => {
       });
     }
 
-    // 3. Request educational response from Gemini service
+    // 3. Validate agent selection ('tutor' or 'evaluator')
+    const selectedAgent = (agent === 'evaluator') ? 'evaluator' : 'tutor';
+
+    // 4. Request response from Gemini service
     const reply = await geminiService.generateEducationalResponse(
       trimmedMessage,
-      historyValidation.sanitizedHistory
+      historyValidation.sanitizedHistory,
+      selectedAgent
     );
 
-    // 4. Return successful response
+    // 5. Return successful response
     return res.status(200).json({
       success: true,
+      agent: selectedAgent,
       reply: reply
     });
 
   } catch (error) {
-    console.error('[ChatRoute Error]:', error.message || error);
+    console.error('API Error in /api/chat:', error);
 
-    // Return safe user-friendly message in Spanish without internal stack traces
     return res.status(500).json({
       success: false,
-      error: error.message || 'Error interno al procesar el mensaje con el tutor educativo.'
+      error: error.message || 'Error interno del servidor al procesar la solicitud con Gemini.'
     });
   }
 });

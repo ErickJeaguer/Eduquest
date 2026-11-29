@@ -1,5 +1,5 @@
 const { GoogleGenAI } = require('@google/genai');
-const { EDUCATIONAL_SYSTEM_PROMPT } = require('../prompts/educationalSystemPrompt');
+const { AGENT_TUTOR_PROMPT, AGENT_EVALUATOR_PROMPT } = require('../prompts/educationalSystemPrompt');
 
 /**
  * Service to handle communication with the Google Gemini API using the official @google/genai SDK.
@@ -55,16 +55,13 @@ class GeminiService {
     const contents = [];
 
     if (Array.isArray(history) && history.length > 0) {
-      // Limit history to the last 12 messages to keep context focused and avoid token limits
       const boundedHistory = history.slice(-12);
 
       for (const item of boundedHistory) {
         if (!item || !item.text || typeof item.text !== 'string') continue;
 
-        // Gemini SDK uses 'user' and 'model'
         const role = (item.role === 'assistant' || item.role === 'model') ? 'model' : 'user';
 
-        // Avoid adding consecutive items with the same role if malformed
         contents.push({
           role: role,
           parts: [{ text: item.text.trim() }]
@@ -72,7 +69,6 @@ class GeminiService {
       }
     }
 
-    // Append current user message
     contents.push({
       role: 'user',
       parts: [{ text: currentMessage.trim() }]
@@ -86,9 +82,10 @@ class GeminiService {
    *
    * @param {string} message - Current user message.
    * @param {Array} history - Previous conversation messages.
+   * @param {string} agent - 'tutor' or 'evaluator'
    * @returns {Promise<string>} The assistant's text response.
    */
-  async generateEducationalResponse(message, history = []) {
+  async generateEducationalResponse(message, history = [], agent = 'tutor') {
     const ai = this.getClient();
 
     if (!ai) {
@@ -99,52 +96,39 @@ class GeminiService {
     }
 
     const contents = this.formatContents(history, message);
+    const systemInstruction = agent === 'evaluator' ? AGENT_EVALUATOR_PROMPT : AGENT_TUTOR_PROMPT;
 
     try {
       const response = await ai.models.generateContent({
         model: this.modelName,
         contents: contents,
         config: {
-          systemInstruction: EDUCATIONAL_SYSTEM_PROMPT,
-          temperature: 0.7,
-          maxOutputTokens: 2048,
+          systemInstruction: systemInstruction,
+          temperature: agent === 'evaluator' ? 0.3 : 0.6,
+          topP: 0.9,
+          maxOutputTokens: 2048
         }
       });
 
       if (!response || !response.text) {
-        throw new Error('La respuesta de Gemini fue vacía o no contiene texto válido.');
+        throw new Error('La API de Gemini devolvió una respuesta vacía o con formato inesperado.');
       }
 
-      return response.text.trim();
-    } catch (error) {
-      // Log for server diagnostics (without leaking secret keys)
-      console.error('[GeminiService Error]:', error.message || error);
+      return response.text;
+    } catch (err) {
+      console.error('Error in GeminiService.generateEducationalResponse:', err);
 
-      // Translate common Gemini API errors into friendly Spanish explanations
-      const errMsg = error.message || '';
-
-      if (errMsg.includes('API_KEY_INVALID') || errMsg.includes('API key not valid')) {
-        throw new Error('La clave de API de Gemini proporcionada no es válida. Revisa tu archivo .env.');
+      if (err.status === 400 || (err.message && err.message.includes('API key'))) {
+        throw new Error('Clave de API de Gemini inválida o sin permisos suficientes.');
       }
 
-      if (errMsg.includes('RESOURCE_EXHAUSTED') || errMsg.includes('429') || errMsg.includes('quota')) {
-        throw new Error('Se ha superado la cuota de uso o el límite de peticiones de Gemini. Inténtalo de nuevo en unos minutos.');
+      if (err.status === 429 || (err.message && err.message.includes('quota'))) {
+        throw new Error('Se ha superado la cuota de peticiones a la API de Gemini. Intenta más tarde.');
       }
 
-      if (errMsg.includes('model') && (errMsg.includes('not found') || errMsg.includes('unsupported'))) {
-        throw new Error(`El modelo '${this.modelName}' no está disponible o no tiene permisos. Verifica GEMINI_MODEL en .env.`);
-      }
-
-      if (errMsg.includes('SAFETY') || errMsg.includes('blocked')) {
-        throw new Error('La respuesta fue bloqueada por los filtros de seguridad de Gemini.');
-      }
-
-      // Re-throw our clean custom error message if it was one of ours
-      if (error.message && error.message.startsWith('La clave de API')) {
-        throw error;
-      }
-
-      throw new Error('No se pudo obtener respuesta del tutor educativo en este momento. Por favor, inténtalo más tarde.');
+      throw new Error(
+        err.message || 'Ocurrió un error inesperado al procesar la respuesta con la inteligencia artificial.'
+      );
     }
   }
 }
