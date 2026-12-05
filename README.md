@@ -1,14 +1,13 @@
-# 🎓 Eduquest - Educational AI Chatbot
+# 🎓 Eduquest — Historia y cultura general
 
-Eduquest es una aplicación web full-stack de tutoría pedagógica impulsada por la **API oficial de Google Gemini** (`@google/genai`), un backend robusto en **Node.js** con **Express**, y una interfaz moderna y responsiva construida con **HTML5, CSS3 personalizado y Bootstrap 5.3**.
+Eduquest es una aplicación web de tutoría y evaluación formativa en Historia y cultura general impulsada por la **API oficial de Google Gemini** (`@google/genai`), un backend robusto en **Node.js** con **Express**, y una interfaz moderna y responsiva construida con **HTML5, CSS3 personalizado y Bootstrap 5.3**.
 
 ---
 
 ## 🌟 Características Principales
 
-- **Tutoría Socrática y Pedagógica**: Guiado por directivas del sistema en el servidor para explicar conceptos paso a paso, promover el aprendizaje activo y adaptar el lenguaje al estudiante.
-- **Restricción Educativa Estricta**: Si se realizan preguntas ajenas a la educación, el asistente responde estrictamente con:
-  > *"Lo siento, no te he entendido. Este es un chatbot educativo"*
+- **Tutoría Socrática y Pedagógica**: Explica procesos históricos paso a paso, adapta el lenguaje y guía el análisis de fuentes. El evaluador ofrece retroalimentación cualitativa y cuestionarios interactivos.
+- **Ámbito educativo**: Historia del Ecuador, de América Latina y del mundo, geografía, ciudadanía, arte y patrimonio. Los agentes contextualizan las respuestas e indican cuándo una afirmación requiere verificación.
 - **Integración con la API Oficial de Google Gemini**: Utiliza el SDK oficial `@google/genai` (versión 3.x) con modelo configurable (`gemini-2.5-flash` por defecto).
 - **Seguridad en el Backend**:
   - Las credenciales de API nunca se exponen al navegador.
@@ -120,7 +119,7 @@ http://localhost:3000
 ## 🔌 Especificación de la API Backend
 
 ### `POST /api/chat`
-Envía una consulta educativa junto al historial reciente y recibe la respuesta del tutor.
+Envía una consulta de Historia o cultura general junto al historial reciente. Usa `agent: "tutor"` para la tutoría o `agent: "evaluator"` para solicitar retroalimentación o un cuestionario.
 
 #### Cabeceras
 ```http
@@ -130,15 +129,16 @@ Content-Type: application/json
 #### Cuerpo de la petición (JSON)
 ```json
 {
-  "message": "¿Cuál es la diferencia entre masa y peso?",
+  "message": "¿Qué preguntas puedo hacer para analizar una carta histórica?",
+  "agent": "tutor",
   "history": [
     {
       "role": "user",
-      "text": "Hola, tengo una duda de física."
+      "text": "Quiero aprender a interpretar fuentes históricas."
     },
     {
       "role": "assistant",
-      "text": "¡Hola! Con mucho gusto. ¿En qué tema de física te puedo ayudar?"
+      "text": "Podemos empezar por el tipo de documento que quieres analizar."
     }
   ]
 }
@@ -148,7 +148,7 @@ Content-Type: application/json
 ```json
 {
   "success": true,
-  "reply": "Excelente pregunta. La masa es la cantidad de materia que tiene un cuerpo..."
+  "reply": "Empieza por tres preguntas: ¿quién escribió la carta, cuándo y a quién iba dirigida?"
 }
 ```
 
