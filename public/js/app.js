@@ -55,58 +55,58 @@ document.addEventListener('DOMContentLoaded', () => {
     tutor: {
       name: 'Agente Tutor',
       roleTitle: 'Guía Eduquest',
-      subtitle: 'Mentor socrático en Programación e Informática',
+      subtitle: 'Mentor socrático en Historia y cultura general',
       badgeClass: 'badge-ai-version',
       iconClass: 'bi-mortarboard-fill',
-      disclaimer: 'Modo: Agente Tutor (Andamiaje pedagógico y preguntas guía).',
-      placeholder: 'Escribe tu consulta sobre cualquier lenguaje, algoritmo o concepto de informática...',
+      disclaimer: 'Modo tutor · Explicaciones y preguntas guía',
+      placeholder: 'Escribe tu consulta de Historia o cultura general...',
       welcomeTitle: '¡Hola! Soy tu Agente Tutor',
-      welcomeText: 'Estoy aquí para acompañarte en tu aprendizaje de programación, software, algoritmos, bases de datos e informática. Pregúntame sobre tus dudas de código y razonemos juntos.',
-      typingText: 'El Agente Tutor está preparando una pista pedagógica...',
+      welcomeText: 'Exploremos procesos históricos, fuentes y expresiones culturales paso a paso.',
+      typingText: 'El Agente Tutor está preparando una respuesta...',
       chips: [
         {
-          text: 'Python: Listas y bucles for',
-          icon: 'bi-filetype-py',
-          prompt: '¿Cómo funciona la comprensión de listas en Python comparada con un bucle for tradicional?'
+          text: 'Análisis de fuentes históricas',
+          icon: 'bi-journal-text',
+          prompt: '¿Qué preguntas puedo hacer para analizar una carta histórica?'
         },
         {
-          text: 'Algoritmos y complejidad Big-O',
-          icon: 'bi-diagram-3',
-          prompt: '¿Podrías explicarme con una analogía cotidiana qué significa que un algoritmo sea O(n) vs O(log n)?'
+          text: 'Conquista y colonización de América',
+          icon: 'bi-clock-history',
+          prompt: '¿Qué cambios ocurrieron en las relaciones sociales durante la colonización de América?'
         },
         {
-          text: 'Bases de datos: Relaciones SQL',
-          icon: 'bi-database',
-          prompt: '¿Cuál es la diferencia entre un INNER JOIN y un LEFT JOIN en SQL con un ejemplo simple?'
+          text: 'Patrimonio cultural del Ecuador',
+          icon: 'bi-globe-americas',
+          prompt: '¿Cuál es la diferencia entre patrimonio material e inmaterial? Dame ejemplos de Ecuador.'
         }
       ]
     },
     evaluator: {
       name: 'Agente Evaluador',
       roleTitle: 'Revisor Eduquest',
-      subtitle: 'Evaluación formativa de código y tests interactivos',
+      subtitle: 'Retroalimentación y cuestionarios interactivos',
       badgeClass: 'badge bg-success text-white',
       iconClass: 'bi-clipboard2-check-fill',
-      disclaimer: 'Modo: Agente Evaluador (Rúbrica analítica y mini-tests diagnósticos).',
-      placeholder: 'Pega tu código para evaluar o pide un test (ej. "Hazme un test de Python")...',
+      disclaimer: 'Modo evaluador · Retroalimentación formativa y cuestionarios de práctica',
+      placeholder: 'Comparte tu respuesta para revisarla o pide un cuestionario...',
       welcomeTitle: '¡Hola! Soy tu Agente Evaluador',
-      welcomeText: 'Puedo evaluar tus entregas de código en cualquier lenguaje con una rúbrica formativa o crearte tests interactivos dinámicos para medir tu comprensión técnica.',
-      typingText: 'El Agente Evaluador está procesando la evaluación...',
+      welcomeText: 'Practica con cuestionarios de Historia y cultura general o comparte una respuesta para recibir retroalimentación.',
+      typingText: 'El Agente Evaluador está preparando una respuesta...',
       chips: [
         {
-          text: '📝 Test: Fundamentos de Python',
-          icon: 'bi-filetype-py',
-          prompt: 'Hazme un test interactivo de 3 preguntas prácticas sobre estructuras de datos y funciones en Python.'
+          text: 'Cuestionario de Historia del Ecuador',
+          icon: 'bi-clock-history',
+          prompt: 'Hazme un cuestionario interactivo de tres preguntas sobre la independencia del Ecuador.'
         },
         {
-          text: '📝 Test: JavaScript y Lógica del DOM',
-          icon: 'bi-filetype-js',
-          prompt: 'Hazme un test interactivo sobre manipulación del DOM, funciones flecha y eventos en JavaScript.'
+          text: 'Cuestionario de cultura general',
+          icon: 'bi-globe-americas',
+          prompt: 'Hazme un cuestionario interactivo de cinco preguntas sobre geografía y patrimonio de América Latina.'
         },
         {
-          text: '🔍 Evaluar entrega de código (Cualquier Lenguaje)',
-          icon: 'bi-code-square',
-          prompt: 'Hola Revisor, evalúa este algoritmo en Python para verificar si es óptimo y cumple buenas prácticas:\n\ndef encontrar_maximo(numeros):\n    maximo = numeros[0]\n    for n in numeros:\n        if n > maximo:\n            maximo = n\n    return maximo'
+          text: 'Revisar una interpretación histórica',
+          icon: 'bi-journal-text',
+          prompt: 'Quiero que revises mi interpretación de una fuente histórica. Pídeme el fragmento y mi respuesta para evaluarlos.'
         }
       ]
     }
@@ -381,6 +381,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="quiz-step-info">Pregunta ${currentIndex + 1} de ${questions.length}</div>
           <div class="quiz-question-text">${escapeHtml(q.question)}</div>
 
+          ${typeof q.sourceExcerpt === 'string' && q.sourceExcerpt.trim() ? `<blockquote class="border-start border-secondary ps-3 mb-3 text-break">${escapeHtml(q.sourceExcerpt)}</blockquote>` : ''}
           ${q.code ? `<pre class="quiz-code-snippet"><code>${escapeHtml(q.code)}</code></pre>` : ''}
 
           <div class="quiz-options-list" id="quizOptionsList">
