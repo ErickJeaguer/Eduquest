@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Eduquest | Plataforma Educativa Inteligente</title>
+  <title>Eduquest | Historia y cultura general</title>
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,9 +63,9 @@
                   <h6 class="mb-0 fw-bold text-light">Agente Tutor</h6>
                   <span class="badge agent-status-pill tutor-pill">Activo</span>
                 </div>
-                <p class="agent-card-desc mb-2">Mentor socrático para guiarte en cualquier lenguaje de programación e informática.</p>
+                <p class="agent-card-desc mb-2">Aprende Historia y cultura general con explicaciones, pistas y preguntas guía.</p>
                 <div class="agent-tags d-flex flex-wrap gap-1">
-                  <span class="agent-tag">Programación & Lógica</span>
+                  <span class="agent-tag">Historia y cultura general</span>
                   <span class="agent-tag">Andamiaje socrático</span>
                 </div>
               </div>
@@ -83,7 +83,7 @@
                   <h6 class="mb-0 fw-bold text-light">Agente Evaluador</h6>
                   <span class="badge agent-status-pill evaluator-pill d-none">Activo</span>
                 </div>
-                <p class="agent-card-desc mb-2">Evaluación formativa de código y mini-tests dinámicos en cualquier área de informática.</p>
+                <p class="agent-card-desc mb-2">Recibe retroalimentación sobre tus respuestas y practica con cuestionarios interactivos.</p>
                 <div class="agent-tags d-flex flex-wrap gap-1">
                   <span class="agent-tag">Mini-Tests Dinámicos</span>
                   <span class="agent-tag">Rúbrica analítica</span>
@@ -96,10 +96,10 @@
         <div class="agent-notice-box mt-4 p-3 rounded">
           <div class="d-flex align-items-center gap-2 mb-1 text-info small fw-bold">
             <i class="bi bi-info-circle-fill"></i>
-            <span>Plataforma de Informática Eduquest</span>
+            <span>Historia y cultura general</span>
           </div>
           <p class="mb-0 text-muted" style="font-size: 0.8rem; line-height: 1.4;">
-            Abierto a todos los lenguajes, algoritmos, bases de datos y ciencias computacionales.
+            Explora la historia del Ecuador, de América Latina y del mundo, además de geografía, arte y patrimonio.
           </p>
         </div>
       </div>
@@ -138,7 +138,7 @@
               <h1 class="brand-title mb-0">Eduquest</h1>
               <span id="headerAgentBadge" class="badge badge-ai-version">Agente Tutor</span>
             </div>
-            <p id="headerAgentSubtitle" class="brand-subtitle mb-0">Mentor socrático en Programación Web Básica</p>
+            <p id="headerAgentSubtitle" class="brand-subtitle mb-0">Mentor socrático en Historia y cultura general</p>
           </div>
         </div>
 
@@ -182,22 +182,22 @@
           </div>
           <h2 id="welcomeTitle" class="welcome-title mb-2">¡Hola! Soy tu Agente Tutor</h2>
           <p id="welcomeText" class="welcome-text mx-auto mb-3">
-            Estoy aquí para guiarte en Programación Web Básica (HTML5, CSS3 y JS inicial). Pregúntame sobre tus dudas de código y razonemos juntos paso a paso.
+            Exploremos procesos históricos, fuentes y expresiones culturales paso a paso.
           </p>
 
           <!-- Quick Starter Prompts -->
           <div id="starterChipsGrid" class="suggestion-chips-grid">
-            <button class="suggestion-chip" data-prompt="¿Cómo uso etiquetas semánticas como &lt;header&gt;, &lt;main&gt; y &lt;footer&gt; en vez de solo usar div?">
-              <span class="chip-icon"><i class="bi bi-code-square"></i></span>
-              <span class="chip-text">Estructura semántica HTML5</span>
+            <button class="suggestion-chip" data-prompt="¿Qué preguntas puedo hacer para analizar una carta histórica?">
+              <span class="chip-icon"><i class="bi bi-journal-text"></i></span>
+              <span class="chip-text">Análisis de fuentes históricas</span>
             </button>
-            <button class="suggestion-chip" data-prompt="¿Cómo centro una tarjeta usando CSS Flexbox sin complicarme?">
-              <span class="chip-icon"><i class="bi bi-palette"></i></span>
-              <span class="chip-text">Centrar elementos con Flexbox</span>
+            <button class="suggestion-chip" data-prompt="¿Qué cambios ocurrieron en las relaciones sociales durante la colonización de América?">
+              <span class="chip-icon"><i class="bi bi-clock-history"></i></span>
+              <span class="chip-text">Conquista y colonización de América</span>
             </button>
-            <button class="suggestion-chip" data-prompt="Mi evento click con addEventListener no responde al pulsar el botón, ¿qué puedo revisar?">
-              <span class="chip-icon"><i class="bi bi-lightning-charge"></i></span>
-              <span class="chip-text">Depurar eventos JS en un botón</span>
+            <button class="suggestion-chip" data-prompt="¿Cuál es la diferencia entre patrimonio material e inmaterial? Dame ejemplos de Ecuador.">
+              <span class="chip-icon"><i class="bi bi-globe-americas"></i></span>
+              <span class="chip-text">Patrimonio cultural del Ecuador</span>
             </button>
           </div>
         </div>
@@ -234,7 +234,7 @@
               <textarea 
                 id="messageInput" 
                 class="form-control message-textarea" 
-                placeholder="Escribe tu consulta de programación web..." 
+                placeholder="Escribe tu consulta de Historia o cultura general..."
                 rows="1"
                 maxlength="2000"
                 required
@@ -271,7 +271,7 @@
         </div>
         <div class="modal-body py-4">
           <p class="modal-description mb-4">
-            <strong>Eduquest</strong> incorpora una arquitectura pedagógica de dos agentes inteligentes independientes con Master Prompts especializados para Bachillerato en <strong>Programación Web Básica</strong>.
+            <strong>Eduquest</strong> ofrece dos agentes educativos para estudiar <strong>Historia y cultura general</strong>.
           </p>
 
           <p class="text-uppercase fw-bold text-info small mb-3 letter-spacing-1">Seleccionar Agente Activo:</p>
@@ -308,7 +308,7 @@
               <i class="bi bi-shield-lock-fill text-info mt-1"></i>
               <div>
                 <strong class="text-white">Controles de Discernimiento y Privacidad</strong>
-                <p class="mb-0 text-secondary small">Cero alucinaciones sin código, anonimización de datos reales y escalada al docente.</p>
+                <p class="mb-0 text-secondary small">Contextualización histórica, verificación de fuentes y protección de datos personales.</p>
               </div>
             </div>
           </div>
